@@ -1,31 +1,35 @@
 # Project Overview
 
-## Problem statement
-Manual hostel room allocation and student record maintenance can cause duplicate entries, incorrect occupancy counts and difficulty identifying vacant beds.
+## Problem
+Manual hostel room allocation can make it difficult to track student details, room capacity and vacant beds.
 
-## Proposed solution
-A browser-based application for maintaining student and room records, allocating or vacating beds, and monitoring hostel fee status. Java multithreading monitors pending fees in the background and handles multiple browser requests concurrently.
-
-## Objectives
-1. Maintain student details digitally.
-2. Track room capacity and occupied beds.
-3. Prevent allocation to a full room.
-4. Search and update student records.
-5. Display hostel occupancy at a glance.
-6. Demonstrate basic multithreading and thread-safe data access.
+## Solution
+A small browser-based application that stores student and room records. The Java program processes requests from the webpage and saves information in CSV files.
 
 ## Modules
-Dashboard, Student Management, Room Management, Room Allocation, Room Vacating, Fee Status and Background Fee Monitoring.
+1. Dashboard
+2. Student management
+3. Room management
+4. Room allocation
+5. Room vacating
+6. Fee status
 
-## Threading design
-- FeeMonitor implements Runnable and checks the number of students with pending fees every 60 seconds.
-- HostelServer starts the monitor on a separate named Thread.
-- ExecutorService provides five worker threads for concurrent HTTP requests.
-- HostelService uses synchronized methods to protect shared student and room collections and CSV updates.
-- A shutdown hook interrupts the background monitor and stops the server resources.
+## Main Java concepts
+- Classes and objects: Student and Room.
+- Encapsulation: private data and public getter methods.
+- Constructors: initialise Student and Room objects.
+- Collections: LinkedHashMap stores records using a unique key.
+- Conditions and loops: validate input and process records.
+- Exception handling: report invalid operations.
+- File handling: read and write CSV files.
 
-## Workflow
-Start the Java server, open the browser interface, add rooms, register students, allocate beds and monitor occupancy. In parallel, the background fee monitor periodically reports the number of pending-fee records in the server terminal.
+## How it works
+1. Start the Java server.
+2. Open the website in a browser.
+3. The webpage sends requests to Java.
+4. Java calls HostelService to perform the requested operation.
+5. HostelService updates the records and saves the CSV files.
+6. Java sends a response to the webpage.
 
 ## Limitations
-This academic version has no login system and stores records in local CSV files. It is designed for a single-computer demonstration. The fee monitor reports to the terminal only; it does not send reminders to students.
+This is a local academic project. It does not have user login, online payment or a database server.
