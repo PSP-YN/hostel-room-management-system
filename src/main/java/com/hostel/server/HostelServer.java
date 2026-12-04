@@ -2,12 +2,15 @@ package com.hostel.server;
 
 import com.hostel.model.*;
 import com.hostel.service.HostelService;
+import com.hostel.service.FeeMonitor;
 import com.sun.net.httpserver.*;
 import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class HostelServer {
     private static HostelService service;
@@ -15,11 +18,27 @@ public class HostelServer {
 
     public static void main(String[] args) throws Exception {
         service = new HostelService();
+        ExecutorService requestPool = Executors.newFixedThreadPool(5);
         HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+        server.setExecutor(requestPool);
         server.createContext("/api/", HostelServer::api);
         server.createContext("/", HostelServer::staticFile);
+
+        Thread feeMonitor = new Thread(new FeeMonitor(service), "hostel-fee-monitor");
+        feeMonitor.setDaemon(true);
+        feeMonitor.start();
+
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            System.out.println("Stopping Hostel Room Management System...");
+            feeMonitor.interrupt();
+            server.stop(1);
+            requestPool.shutdown();
+        }, "hostel-shutdown"));
+
         server.start();
         System.out.println("HostelHub running at http://localhost:8080");
+        System.out.println("Request thread pool: 5 worker threads");
+        System.out.println("Fee monitor: checks pending fees once every 60 seconds");
     }
 
     private static String quote(String value) {
