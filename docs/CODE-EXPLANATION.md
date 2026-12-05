@@ -77,11 +77,11 @@ The response returns as JSON and JavaScript updates the webpage.
 
 ### Reading records
 
-- students() returns a new ArrayList containing the Student objects from the map.
-- rooms() returns a new ArrayList containing the Room objects.
+- students() creates a new ArrayList and a new Student object for every stored student.
+- rooms() creates a new ArrayList and a new Room object for every stored room.
+- These are detached object copies, so request handlers cannot change the stored records by modifying returned objects.
 - values() obtains all values from a map.
-- The returned ArrayLists are copies, so callers cannot add or remove entries directly from the original maps.
-- synchronized means only one thread at a time can execute a synchronized method on the same HostelService object. This protects shared data when requests arrive close together.
+- synchronized means only one thread at a time can execute a synchronized method on the same HostelService object. This protects the shared maps and service operations when requests arrive close together.
 
 ### Cleaning input
 
@@ -508,6 +508,44 @@ At the end, refresh() loads the initial data when the webpage opens.
 9. Add a room and show it in the Rooms page.
 10. Restart the application to demonstrate CSV persistence.
 
-## 12. What was removed to keep the project simple
+## 12. Optional components not included
 
-The optional background fee-monitor thread, explicit thread pool and viva-question document were removed. They were not needed for the required hostel features and made the code harder to explain. The project retains the important second-year concepts: classes, objects, constructors, encapsulation, collections, methods, loops, conditions, exceptions and file handling.
+The optional background fee-monitor task and viva-question document are not part of the application. The HTTP server now uses a small fixed thread pool to demonstrate multithreading in a practical way. The project keeps the application logic focused on the required hostel features.
+
+## 13. Multithreading added to HostelServer.java
+
+The server now uses a fixed thread pool to handle HTTP request tasks concurrently.
+
+### Imports
+- ExecutorService is the interface used to manage the pool and its lifecycle.
+- Executors is a utility class that creates common executor implementations.
+
+### Creating and assigning the pool
+
+    ExecutorService requestExecutor = Executors.newFixedThreadPool(4);
+    server.setExecutor(requestExecutor);
+
+- newFixedThreadPool(4) creates a pool with at most four active worker threads.
+- HTTP request tasks are submitted to this executor.
+- If all workers are busy, extra tasks wait in the executor queue.
+- setExecutor() must be called before server.start().
+
+### Logging the worker name
+
+The API handler prints Thread.currentThread().getName(). This lets the developer see which worker handled each API request in the Eclipse Console. Names normally look like pool-1-thread-1.
+
+### Synchronization
+
+HostelService uses synchronized instance methods around operations on its shared maps. The synchronized methods use the same HostelService object monitor, so two such methods on the same service instance cannot execute at the same time.
+
+The students() and rooms() methods also create detached Student and Room copies while holding the service lock. This allows the HTTP handler to format response data without exposing the original mutable objects stored in the maps.
+
+### Shutdown hook
+
+Runtime.getRuntime().addShutdownHook(...) registers a thread that runs during orderly JVM shutdown. It stops the HTTP server and calls requestExecutor.shutdown() to release the worker pool cleanly.
+
+### Important distinction
+
+The thread pool allows request-handler tasks to run concurrently. The synchronized service methods deliberately coordinate access to shared hostel data. Therefore, the request processing can overlap, while protected changes to shared records are serialised through the service lock.
+
+The project does not implement a separate background fee-monitor thread, wait()/notify(), sleep(), join(), or a custom thread for every student.

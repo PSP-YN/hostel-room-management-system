@@ -18,6 +18,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 // This class starts the web server and connects browser requests to HostelService.
 public class HostelServer {
@@ -35,6 +37,16 @@ public class HostelServer {
         // Send API requests to api() and website files to staticFile().
         server.createContext("/api/", HostelServer::api);
         server.createContext("/", HostelServer::staticFile);
+
+        // Use four worker threads so multiple browser requests can be handled concurrently.
+        ExecutorService requestExecutor = Executors.newFixedThreadPool(4);
+        server.setExecutor(requestExecutor);
+
+        // Stop the server and release worker threads when the application is terminated.
+        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+            server.stop(0);
+            requestExecutor.shutdown();
+        }, "hostel-server-shutdown"));
 
         server.start();
 
@@ -134,6 +146,12 @@ public class HostelServer {
 
     // Handle every request whose URL begins with /api/.
     private static void api(HttpExchange exchange) throws IOException {
+        System.out.println(
+                "Handling " + exchange.getRequestMethod()
+                        + " " + exchange.getRequestURI()
+                        + " on " + Thread.currentThread().getName()
+        );
+
         try {
             String path = exchange.getRequestURI().getPath();
             String method = exchange.getRequestMethod();

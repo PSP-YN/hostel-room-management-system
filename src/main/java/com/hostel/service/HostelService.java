@@ -45,13 +45,38 @@ public class HostelService {
         }
     }
 
-    // Return copies of the lists so other classes cannot change the maps directly.
+    // Return detached Student copies so request handlers cannot change stored records directly.
     public synchronized Collection<Student> students() {
-        return new ArrayList<>(students.values());
+        List<Student> result = new ArrayList<>();
+
+        for (Student student : students.values()) {
+            result.add(new Student(
+                    student.getUsn(),
+                    student.getName(),
+                    student.getCourse(),
+                    student.getPhone(),
+                    student.getRoom(),
+                    student.getFee()
+            ));
+        }
+
+        return result;
     }
 
+    // Return detached Room copies so request handlers cannot change stored occupancy directly.
     public synchronized Collection<Room> rooms() {
-        return new ArrayList<>(rooms.values());
+        List<Room> result = new ArrayList<>();
+
+        for (Room room : rooms.values()) {
+            result.add(new Room(
+                    room.getNumber(),
+                    room.getType(),
+                    room.getCapacity(),
+                    room.getOccupied()
+            ));
+        }
+
+        return result;
     }
 
     // Remove extra spaces and commas before writing a value to a CSV file.
