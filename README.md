@@ -19,6 +19,20 @@ A simple second-year engineering mini project using Core Java, HTML and CSS.
 
 No database, framework, Maven or external Java library is required.
 
+## Open and run in Eclipse IDE
+
+This repository includes Eclipse project configuration files, so it can be imported directly.
+
+1. Open Eclipse IDE for Java Developers.
+2. Select **File → Import → General → Existing Projects into Workspace**.
+3. Choose **Select root directory** and browse to this project folder.
+4. Select **Hostel-Room-Management-System**, then click **Finish**.
+5. Expand the Java source folder and open the class com.hostel.server.HostelServer.
+6. Right-click HostelServer.java and choose **Run As → Java Application**.
+7. Open http://localhost:8080 in your browser.
+
+Use JDK 17 or newer. The Eclipse project is configured for Java 17. Keep the Eclipse Run Configuration working directory set to the project root so the web and data folders are found. Stop the server from the Eclipse Console using the red Terminate button.
+
 ## Run the project
 
 ### Linux
