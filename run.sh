@@ -1,6 +1,5 @@
-#!/usr/bin/env bash
-set -e
+#!/bin/sh
 cd "$(dirname "$0")"
-mkdir -p out
-find src/main/java -name "*.java" -print0 | xargs -0 javac -encoding UTF-8 -d out
-java -cp out com.hostel.server.HostelServer
+mkdir -p bin
+javac -d bin src/*.java
+java -cp bin HostelServer

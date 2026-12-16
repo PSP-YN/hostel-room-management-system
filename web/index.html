@@ -1,178 +1,89 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>HostelHub | Room Management</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hostel Room Management</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#202b3c;font:15px Arial,sans-serif}
+header{background:#17365d;color:white;padding:22px 6%}header h1{margin:0 0 6px;font-size:25px}
+main{max-width:1100px;margin:28px auto;padding:0 18px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.card,.panel{background:white;border:1px solid #e0e5ec;border-radius:10px;padding:18px}
+.card strong{display:block;font-size:28px;color:#17365d;margin-top:8px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+h2{font-size:18px;margin:0 0 15px}form{display:grid;gap:9px;margin-bottom:24px}
+input,select,button{padding:11px;border:1px solid #ccd4df;border-radius:6px;font:inherit}
+button{background:#17365d;color:white;border:0;cursor:pointer;font-weight:bold}
+button:hover{background:#24558c}.tables{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:8px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #e7ebf0;font-size:14px}
+th{color:#566579;background:#f7f9fb}.section{margin-top:20px}
+.note{color:#637083;font-size:13px}@media(max-width:700px){.cards,.columns{grid-template-columns:1fr}header{padding:20px}}
+</style>
 </head>
 <body>
-    <!-- Left navigation menu -->
-    <aside class="sidebar">
-        <div class="brand">
-            <b>H</b>
-            <span>
-                <strong>HostelHub</strong>
-                <small>ROOM MANAGEMENT</small>
-            </span>
-        </div>
-
-        <p class="nav-label">WORKSPACE</p>
-        <button class="nav active" data-view="dashboard">▦ &nbsp; Overview</button>
-        <button class="nav" data-view="students">♙ &nbsp; Students</button>
-        <button class="nav" data-view="rooms">▤ &nbsp; Rooms</button>
-
-        <div class="admin">● &nbsp; Hostel Administrator</div>
-    </aside>
-
-    <!-- Main page content -->
-    <main>
-        <header>
-            <div>
-                <small>HOSTEL ADMINISTRATION</small>
-                <h1 id="title">Overview</h1>
-            </div>
-            <span class="online">● System online</span>
-        </header>
-
-        <!-- Dashboard page -->
-        <section id="dashboard" class="view">
-            <div class="hero">
-                <small>HOSTEL OPERATIONS</small>
-                <h2>Good management starts here.</h2>
-                <p>Manage student records, room allocations and hostel occupancy.</p>
-            </div>
-
-            <div class="stats">
-                <article>
-                    <label>Total students</label>
-                    <strong id="s-students">0</strong>
-                    <small>Registered residents</small>
-                </article>
-                <article>
-                    <label>Total rooms</label>
-                    <strong id="s-rooms">0</strong>
-                    <small>Rooms in hostel</small>
-                </article>
-                <article>
-                    <label>Occupied beds</label>
-                    <strong id="s-occupied">0</strong>
-                    <small>Currently allocated</small>
-                </article>
-                <article>
-                    <label>Available beds</label>
-                    <strong id="s-vacant">0</strong>
-                    <small>Ready for allocation</small>
-                </article>
-            </div>
-
-            <div class="columns">
-                <article class="panel">
-                    <h3>Room occupancy</h3>
-                    <p>Availability by room</p>
-                    <div id="occupancy"></div>
-                </article>
-                <article class="panel">
-                    <h3>Fee overview</h3>
-                    <p>Students with pending payments</p>
-                    <strong class="fee-number" id="pending">0</strong>
-                    <small>Pending fee records</small>
-                </article>
-            </div>
-
-            <article class="panel">
-                <h3>Recently registered students</h3>
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>STUDENT</th>
-                                <th>USN</th>
-                                <th>COURSE</th>
-                                <th>ROOM</th>
-                                <th>FEE</th>
-                            </tr>
-                        </thead>
-                        <tbody id="recent"></tbody>
-                    </table>
-                </div>
-            </article>
-        </section>
-
-        <!-- Student management page -->
-        <section id="students" class="view hidden">
-            <div class="toolbar">
-                <div>
-                    <h2>Student directory</h2>
-                    <p>Register and maintain student information.</p>
-                </div>
-                <button class="primary" id="add-student">＋ Add student</button>
-            </div>
-
-            <article class="panel">
-                <div class="filters">
-                    <input id="search" placeholder="Search name, USN or room...">
-                    <select id="fee-filter">
-                        <option value="">All fee statuses</option>
-                        <option>Paid</option>
-                        <option>Pending</option>
-                    </select>
-                </div>
-
-                <div class="table-wrap">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>STUDENT</th>
-                                <th>USN</th>
-                                <th>COURSE</th>
-                                <th>PHONE</th>
-                                <th>ROOM</th>
-                                <th>FEE</th>
-                                <th>ACTIONS</th>
-                            </tr>
-                        </thead>
-                        <tbody id="student-rows"></tbody>
-                    </table>
-                </div>
-            </article>
-        </section>
-
-        <!-- Room management page -->
-        <section id="rooms" class="view hidden">
-            <div class="toolbar">
-                <div>
-                    <h2>Room inventory</h2>
-                    <p>Track room capacity and available beds.</p>
-                </div>
-                <button class="primary" id="add-room">＋ Add room</button>
-            </div>
-            <div id="room-cards" class="room-grid"></div>
-        </section>
-
-        <footer>HostelHub · Academic Mini Project · Core Java, HTML &amp; CSS</footer>
-    </main>
-
-    <!-- Popup form used for adding and editing records -->
-    <div class="shade hidden" id="modal">
-        <form class="modal" id="form">
-            <div class="modal-head">
-                <h2 id="modal-title">Add student</h2>
-                <button type="button" id="close">×</button>
-            </div>
-
-            <div id="fields" class="fields"></div>
-
-            <div class="modal-actions">
-                <button type="button" class="secondary" id="cancel">Cancel</button>
-                <button class="primary">Save record</button>
-            </div>
-        </form>
-    </div>
-
-    <!-- Small message shown after an action -->
-    <div id="toast" class="toast hidden"></div>
-
-    <script src="js/app.js"></script>
+<header><h1>Hostel Room Management System</h1><div>Simple student and room records</div></header>
+<main>
+<div class="cards">
+ <div class="card">Total Students<strong id="studentCount">0</strong></div>
+ <div class="card">Total Rooms<strong id="roomCount">0</strong></div>
+ <div class="card">Available Beds<strong id="bedCount">0</strong></div>
+</div>
+<div class="columns">
+<section class="panel">
+<h2>Add Student</h2>
+<form id="studentForm">
+<input name="usn" placeholder="Student USN" required>
+<input name="name" placeholder="Student Name" required>
+<input name="course" placeholder="Course" required>
+<input name="phone" placeholder="Phone Number" required>
+<button>Add Student</button>
+</form>
+<h2>Add Room</h2>
+<form id="roomForm">
+<input name="roomNumber" placeholder="Room Number" required>
+<input name="capacity" type="number" min="1" max="10" placeholder="Bed Capacity" required>
+<button>Add Room</button>
+</form>
+<h2>Allocate Room</h2>
+<form id="allocateForm">
+<select name="usn" id="studentSelect" required></select>
+<select name="roomNumber" id="roomSelect" required></select>
+<button>Allocate Room</button>
+</form>
+<p class="note" id="message">Add students and rooms using the forms.</p>
+</section>
+<section class="panel">
+<h2>Student Details</h2>
+<div class="tables"><table><thead><tr><th>USN</th><th>Name</th><th>Course</th><th>Room</th></tr></thead><tbody id="studentRows"></tbody></table></div>
+<div class="section"><h2>Room Details</h2>
+<div class="tables"><table><thead><tr><th>Room</th><th>Beds</th><th>Occupied</th><th>Available</th></tr></thead><tbody id="roomRows"></tbody></table></div>
+</div>
+</section>
+</div>
+</main>
+<script>
+async function loadData(){
+ const response=await fetch('/data'); const data=await response.json();
+ document.getElementById('studentCount').textContent=data.students.length;
+ document.getElementById('roomCount').textContent=data.rooms.length;
+ let beds=0; data.rooms.forEach(room=>beds+=room.available);
+ document.getElementById('bedCount').textContent=beds;
+ document.getElementById('studentRows').innerHTML=data.students.map(s=>'<tr><td>'+s.usn+'</td><td>'+s.name+'</td><td>'+s.course+'</td><td>'+s.room+'</td></tr>').join('');
+ document.getElementById('roomRows').innerHTML=data.rooms.map(r=>'<tr><td>'+r.number+'</td><td>'+r.capacity+'</td><td>'+r.occupied+'</td><td>'+r.available+'</td></tr>').join('');
+ document.getElementById('studentSelect').innerHTML=data.students.filter(s=>s.room==='Not Allocated').map(s=>'<option value="'+s.usn+'">'+s.name+' ('+s.usn+')</option>').join('');
+ document.getElementById('roomSelect').innerHTML=data.rooms.filter(r=>r.available>0).map(r=>'<option value="'+r.number+'">'+r.number+'</option>').join('');
+}
+async function submitForm(formId,url){
+ const form=document.getElementById(formId);
+ const response=await fetch(url,{method:'POST',body:new URLSearchParams(new FormData(form))});
+ document.getElementById('message').textContent=await response.text();
+ form.reset(); await loadData();
+}
+document.getElementById('studentForm').addEventListener('submit',e=>{e.preventDefault();submitForm('studentForm','/addStudent')});
+document.getElementById('roomForm').addEventListener('submit',e=>{e.preventDefault();submitForm('roomForm','/addRoom')});
+document.getElementById('allocateForm').addEventListener('submit',e=>{e.preventDefault();submitForm('allocateForm','/allocate')});
+loadData();
+</script>
 </body>
 </html>

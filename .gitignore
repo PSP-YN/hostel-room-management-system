@@ -1,8 +1,4 @@
-out/
-data/
+/bin/
+/output/
 *.class
-sources.txt
-.idea/
-.vscode/
-
-bin/
+*.log
