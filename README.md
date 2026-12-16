@@ -54,6 +54,7 @@ To run after compiling:
 - `web/js/app.js` — form actions, navigation and display updates.
 - `docs/LINE-BY-LINE-EXPLANATION.md` — Java source explanation.
 - `docs/WEB-UI-AND-SERVER-EXPLANATION.md` — explains the browser interface and Java server.
+- `docs/EXECUTION-AND-DEMO-GUIDE.md` — step-by-step terminal, Eclipse and faculty demo instructions.
 - `docs/VIVA-QUESTIONS.md` — viva questions and answers.
 - `output/` — report, presentation and revision notes.
 

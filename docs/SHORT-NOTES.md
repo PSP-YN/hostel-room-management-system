@@ -68,4 +68,4 @@ Records are stored in memory and are cleared when the server stops. There is no 
 cd /home/psp/projects/Hostel-Room-Management-System
 ./run.sh
 ```
-Then open `http://localhost:8080` in a browser. Keep the terminal open while using the application.
+Then open `http://localhost:8080` in a browser. Keep the terminal open while using the application. For Eclipse steps and a faculty demo sequence, read `docs/EXECUTION-AND-DEMO-GUIDE.md`.

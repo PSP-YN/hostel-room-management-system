@@ -33,6 +33,7 @@ public class Student {
     public void setRoomNumber(String roomNumber) { this.roomNumber = roomNumber; }
 
     public void display() {
-        System.out.println(usn + "\t" + name + "\t" + course + "\t" + roomNumber);
+        System.out.println(usn + "\t" + name + "\t" + course + "\t"
+                + (roomNumber.isEmpty() ? "Not Allocated" : roomNumber));
     }
 }

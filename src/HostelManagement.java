@@ -118,7 +118,7 @@ public class HostelManagement {
             System.out.println("Student not found.");
         } else if (room == null) {
             System.out.println("Room not found.");
-        } else if (!student.getRoomNumber().equals("Not Allocated")) {
+        } else if (!student.getRoomNumber().isEmpty()) {
             System.out.println("This student already has a room.");
         } else if (!room.isAvailable()) {
             System.out.println("This room is full.");

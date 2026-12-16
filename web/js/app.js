@@ -235,6 +235,10 @@ document.addEventListener("click", async function (event) {
     }
 });
 
+if (location.hash === "#students" || location.hash === "#rooms") {
+    showView(location.hash.substring(1));
+}
+
 refresh().catch(function () {
     message("Cannot connect to Java. Start HostelServer and reload this page.");
 });

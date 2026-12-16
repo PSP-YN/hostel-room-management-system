@@ -74,7 +74,7 @@ Questions are grouped by topic. Distinguish between concepts implemented in this
 
 ## 5. Project Design and Logic
 
-59. **What is Student.java responsible for?** It models a student with USN, name, course and room number, plus related methods.
+59. **What is Student.java responsible for?** It models a student with USN, name, course, phone, room number and fee status.
 60. **What is Room.java responsible for?** It models a room number, room type, capacity and occupied-bed count.
 61. **What is HostelManagement.java responsible for?** It contains the simple console version of the core registration and allocation logic.
 62. **Why separate Student and Room classes?** Each class represents one entity and groups its data and behaviour.
