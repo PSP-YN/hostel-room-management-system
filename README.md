@@ -1,21 +1,53 @@
-# HOSTEL ROOM MANAGEMENT SYSTEM
+# Hostel Room Management System
 
-A beginner-friendly Java mini project with one simple HTML page.
+A simple, menu-driven Java mini project suitable for a 3rd-semester CSE OOP course.
 
-## Concepts used
-- Java classes and objects
-- Constructors and private variables
+## Features
+- Add a student using USN, name and course.
+- Add a room and set its capacity.
+- Allocate an available room to a student.
+- Display all students and their room allocations.
+- Display room capacity, occupied beds and available beds.
+- Prevent duplicate students, duplicate rooms and over-allocation.
+
+## Java concepts used
+- Classes and objects
+- Constructors
+- Encapsulation using private data members and public methods
 - ArrayList
-- Methods, loops and if conditions
-- Basic HTML, CSS and JavaScript
-- A small built-in Java HTTP server to connect the page to Java
+- Methods
+- for-each loop
+- do-while loop
+- switch statement
+- if-else conditions
+- Scanner for user input
 
 ## Run in Eclipse
-1. Import this folder as an existing Java project.
-2. Make sure JDK 17 is selected.
-3. Run src/HostelServer.java as a Java Application.
-4. Open http://localhost:8080 in a browser.
-5. Stop the program from Eclipse when finished.
+1. Open Eclipse.
+2. Select **File → Import → Existing Projects into Workspace**.
+3. Choose this project folder.
+4. Open `src/HostelManagement.java`.
+5. Right-click the file and select **Run As → Java Application**.
+6. Use the menu in the Console.
 
-## Important
-This demonstration keeps records in memory. Added students and rooms reset when the Java program is restarted. The sample records are demonstration data only.
+## Run from a terminal
+Use JDK 8 or later:
+
+```bash
+./run.sh
+```
+
+Or compile manually:
+
+```bash
+javac -d bin src/Student.java src/Room.java src/HostelManagement.java
+java -cp bin HostelManagement
+```
+
+## Important limitation
+The program stores data in ArrayLists in memory. Student and room records are cleared when the application exits. This keeps the project focused on basic Java OOP concepts.
+
+## Project structure
+- `src/Student.java` — student details and display method.
+- `src/Room.java` — room capacity and occupancy.
+- `src/HostelManagement.java` — menu, input, storage and room allocation.
