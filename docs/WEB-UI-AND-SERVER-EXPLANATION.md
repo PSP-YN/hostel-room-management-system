@@ -4,7 +4,7 @@
 The browser shows the existing HostelHub dashboard. It has three pages:
 - Overview: total students, total rooms, occupied beds, available beds and recent registrations.
 - Students: register, search, edit, allocate, vacate and delete student records.
-- Rooms: add rooms and view capacity and occupancy.
+- Rooms: add rooms, view capacity and occupancy, and remove empty rooms. Java rejects deletion if a room has an occupant or a student record still points to it.
 
 The design is in `web/css/style.css`. The page structure is in `web/index.html`.
 
@@ -41,6 +41,7 @@ The design is in `web/css/style.css`. The page structure is in `web/index.html`.
 | `handleRequest()` | Checks the requested URL and calls the correct method. |
 | `addStudent()` | Reads form values, checks duplicate USN and creates a Student object. |
 | `addRoom()` | Reads room details and rejects duplicate room numbers or invalid capacity. |
+| `deleteRoom()` | Removes a room only when it is empty and no student refers to it. |
 | `studentAction()` | Handles edit, delete, vacate and allocate actions for a student. |
 | `allocate()` | Finds a room, checks availability and assigns it to a student. |
 | `removeRoomSeat()` | Reduces room occupancy and clears the student's room number. |
@@ -62,7 +63,7 @@ The design is in `web/css/style.css`. The page structure is in `web/index.html`.
 - `showView()` switches between Overview, Students and Rooms.
 - `openForm()` displays the popup form.
 - The form submit handler sends new or updated details to Java.
-- The click handler processes Edit, Delete, Allocate and Vacate buttons.
+- The click handler processes Edit, Delete, Allocate, Vacate and Remove room buttons.
 
 ## 7. Room allocation in simple words
 1. Search for the student using the USN.
@@ -81,10 +82,10 @@ If a check fails, Java returns an error and does not change the allocation.
 - **GET:** requests data, such as the list of students.
 - **POST:** sends new data or requests an action, such as adding a room or allocating a student.
 - **PUT:** updates an existing student.
-- **DELETE:** removes a student record.
+- **DELETE:** removes a student record or an empty room. The server blocks deletion of an occupied room.
 - **JSON:** a text format used to send structured data between Java and JavaScript.
 - **ArrayList:** stores the Student and Room objects while the server is running.
 - **fetch():** JavaScript function used to send a request to the Java server.
 
 ## 9. Limitations
-The application stores records in memory. When the Java server stops, the records are cleared. There is no database, online hosting, login system or payment gateway. Fee status is only a Paid/Pending value for demonstration.
+The application stores records in the `students` and `rooms` ArrayLists in the Java server process memory (RAM). JavaScript only displays the data and sends requests; it is not the permanent record store. When the Java server stops or restarts, both lists are recreated empty and all records are cleared. There is no database, online hosting, login system or payment gateway. Fee status is only a Paid/Pending value for demonstration.

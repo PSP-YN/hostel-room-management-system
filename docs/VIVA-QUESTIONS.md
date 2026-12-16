@@ -160,3 +160,14 @@ Questions are grouped by topic. Distinguish between concepts implemented in this
 132. **Does fee status process real payments?** No. It is only a Paid/Pending value for demonstration.
 133. **How do you start the project?** Run `./run.sh` and open `http://localhost:8080` in a browser.
 134. **Why is the server code separate from Student and Room?** Student and Room represent data; HostelServer handles browser requests and coordinates operations.
+
+## 9. Room removal and data storage
+
+135. **How are student records stored?** As Student objects in the `students` ArrayList in Java server memory.
+136. **How are rooms stored?** As Room objects in the `rooms` ArrayList in Java server memory.
+137. **Are records saved permanently?** No. They are cleared when the server process stops or restarts.
+138. **Can an occupied room be removed?** No. The server rejects deletion while its occupied count is above zero.
+139. **Why does the server also check student records before room deletion?** It prevents deleting a room that is still referenced by a student's room number.
+140. **Which HTTP method removes a room?** DELETE, using the room number in the URL.
+141. **What happens if the room number does not exist?** The server returns a 404 error and changes nothing.
+142. **How could the project keep records after restart?** Add file storage or a database such as SQLite/MySQL using suitable Java APIs; this is not part of the current version.

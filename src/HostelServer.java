@@ -43,6 +43,8 @@ public class HostelServer {
                 addStudent(exchange);
             } else if (path.equals("/api/rooms") && method.equals("POST")) {
                 addRoom(exchange);
+            } else if (path.startsWith("/api/rooms/") && method.equals("DELETE")) {
+                deleteRoom(exchange, path.substring("/api/rooms/".length()));
             } else if (path.startsWith("/api/students/")) {
                 studentAction(exchange, path.substring("/api/students/".length()), method);
             } else {
@@ -83,6 +85,26 @@ public class HostelServer {
         }
         rooms.add(new Room(number, value(form, "type"), capacity));
         sendJson(exchange, "{\"message\":\"Room added\"}");
+    }
+
+    private static void deleteRoom(HttpExchange exchange, String roomNumber) throws IOException {
+        Room room = findRoom(decode(roomNumber));
+        if (room == null) {
+            sendError(exchange, 404, "Room not found");
+            return;
+        }
+        if (room.getOccupied() > 0) {
+            sendError(exchange, 400, "Vacate all students from this room before deleting it");
+            return;
+        }
+        for (Student student : students) {
+            if (student.getRoomNumber().equalsIgnoreCase(room.getRoomNumber())) {
+                sendError(exchange, 400, "This room is still assigned to a student");
+                return;
+            }
+        }
+        rooms.remove(room);
+        sendJson(exchange, "{\"message\":\"Room deleted\"}");
     }
 
     private static void studentAction(HttpExchange exchange, String action, String method)

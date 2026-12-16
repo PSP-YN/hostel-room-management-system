@@ -1,82 +1,62 @@
 # How to Execute and Demonstrate the Project
 
 ## A. Run on Fedora / Linux
-
 1. Open Terminal.
-2. Move to the project folder:
-
+2. Run:
    ```bash
    cd /home/psp/projects/Hostel-Room-Management-System
-   ```
-
-3. Start the project:
-
-   ```bash
    ./run.sh
    ```
+3. Wait for the message that the server is running on `http://localhost:8080`.
+4. Open that address in Chrome or Firefox.
+5. Keep the terminal open. Press `Ctrl+C` to stop the server.
 
-4. Wait for the message:
-
-   ```text
-   Hostel Management System is running.
-   Open http://localhost:8080 in your browser.
-   ```
-
-5. Open Firefox or Chrome and visit `http://localhost:8080`.
-6. Keep the terminal open while demonstrating the application.
-7. Press `Ctrl+C` in the terminal to stop the server.
-
-The run script compiles the Java source files and then starts the server. You do not need to compile manually every time.
+The run script compiles the Java files and starts the server. Use JDK 11 or later.
 
 ## B. Run using Eclipse IDE
-
-1. Open Eclipse.
-2. Choose File → Import → General → Existing Projects into Workspace.
-3. Select `/home/psp/projects/Hostel-Room-Management-System` and finish importing.
-4. In the Package Explorer, expand `src`.
-5. Open `HostelServer.java`.
-6. Right-click inside the file and choose Run As → Java Application.
-7. Check the Eclipse Console for the server-running message.
-8. Open `http://localhost:8080` in Chrome or Firefox.
-9. Keep Eclipse running while using the dashboard. Click the red Stop button in the Console to stop the server.
-
-Use JDK 11 or later. If Eclipse reports that no JRE is configured, open Window → Preferences → Java → Installed JREs, add the installed JDK and select it.
+1. Import the folder using File → Import → General → Existing Projects into Workspace.
+2. Expand `src` and open `HostelServer.java`.
+3. Choose Run As → Java Application.
+4. Keep the Eclipse Console running and open `http://localhost:8080`.
+5. Stop the server from the Eclipse Console when finished.
 
 ## C. Suggested faculty demonstration
+Start with an empty dashboard. Explain that Java stores the records in two ArrayLists in RAM.
 
-Start with an empty dashboard and explain that Java stores Student and Room objects in ArrayLists.
+1. Open **Rooms** and click **Add room**. Create A101, type `2 Sharing`, capacity `2`.
+2. Add B202, type `Single`, capacity `1`.
+3. Open **Students** and add Preethan H K, USN `25VVCECSE0048`, course `CSE`, phone (optional), room A101 and fee status Paid.
+4. Show the dashboard: one student, two rooms, one occupied bed and two available beds.
+5. Add a second student without a room and use **Allocate** to assign A101.
+6. A101 should now show two occupied beds and zero available beds. Explain that another allocation is rejected because the room is full.
+7. Demonstrate **Edit**, **Vacate** and **Delete** student actions.
+8. Demonstrate room removal: try removing occupied A101 first; Java must reject it. Vacate or delete its allocated students, then remove A101.
+9. Remove the empty B202 room. Show the room count and occupancy update on the dashboard.
 
-1. Open the **Rooms** page and click **Add room**.
-2. Enter room number `A101`, room type `2 Sharing`, capacity `2` and save.
-3. Add another room: `B202`, type `Single`, capacity `1`.
-4. Open the **Students** page and click **Add student**.
-5. Enter name `Preethan H K`, USN `25VVCECSE0048`, course `CSE`, choose room `A101`, and set fee status to `Paid`.
-6. Save and show that the student appears in the student directory.
-7. Return to **Overview**. Show the student count, room count, occupied beds and available beds.
-8. Explain that A101 now has one occupied bed and one available bed.
-9. Add a second student without a room, then use the **Allocate** action to assign that student to A101.
-10. Show that A101 is now full. Attempting to allocate another student to A101 must be rejected.
-11. Demonstrate **Edit**, **Vacate** and **Delete** if time permits.
+## D. How data is stored
+- `HostelServer.java` owns `ArrayList<Student> students` and `ArrayList<Room> rooms`.
+- A new student is constructed and added using `students.add(student)`.
+- A new room is constructed and added using `rooms.add(room)`.
+- JavaScript uses `fetch()` to send HTTP requests; the server changes the lists and returns JSON.
+- These lists exist only in RAM. They are not written to a file or database.
+- When the server stops or restarts, the lists are recreated empty. This is why the application opens with no previous records.
 
-## D. What to explain in simple words
+## E. Simple explanation of each file
+- `Student.java`: student fields, constructor, getters, setters and display method.
+- `Room.java`: room fields, capacity, occupied count, available-bed calculation, allocate and vacate methods.
+- `HostelManagement.java`: simple console workflow for the core allocation logic.
+- `HostelServer.java`: starts the HTTP server, routes requests, validates data and updates ArrayLists.
+- `web/index.html`: dashboard structure and forms.
+- `web/css/style.css`: original HostelHub design and responsive styling.
+- `web/js/app.js`: browser actions, API requests and display refresh.
 
-- HTML defines the dashboard elements.
-- CSS controls the appearance and layout.
-- JavaScript handles clicks, forms and browser updates.
-- `HostelServer.java` receives browser requests and performs the operations in Java.
-- `Student.java` stores student information.
-- `Room.java` stores room capacity and occupied beds.
-- `ArrayList` stores the Student and Room objects while the server is running.
-- `allocate()` checks the student, selected room and available capacity before changing the records.
+## F. Troubleshooting
+**Port 8080 is in use:** Stop the older server before starting another copy.
 
-## E. Troubleshooting
+**Permission denied:** Run `chmod +x run.sh` once.
 
-**Port 8080 is already in use:** Stop any older running copy of the project, then run `./run.sh` again.
+**`javac` not found:** Install JDK 11 or later and ensure `java` and `javac` are on PATH.
 
-**`Permission denied` for run.sh:** Run `chmod +x run.sh` once, then run `./run.sh`.
+**Browser cannot connect:** Check the terminal or Eclipse Console; the Java server must still be running.
 
-**`javac: command not found`:** Install a JDK and ensure `java` and `javac` are available in the terminal PATH.
-
-**Browser says it cannot connect:** Check that the Java server is still running in Terminal or Eclipse and that the address is exactly `http://localhost:8080`.
-
-**Records disappeared:** This is expected after stopping the server. The current project uses in-memory ArrayLists and does not save records to a database or file.
+**Records disappeared:** Expected. The current implementation stores records in RAM only.

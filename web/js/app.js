@@ -91,7 +91,8 @@ function renderRooms() {
             + '<p>' + safe(room.type) + '</p>'
             + '<div class="bar"><span style="width:' + percent + '%"></span></div>'
             + '<div class="room-meta"><span>Occupied beds</span><b>' + room.occupied + ' / ' + room.capacity + '</b></div>'
-            + '<div class="room-meta"><span>Available beds</span><b>' + room.available + '</b></div></article>';
+            + '<div class="room-meta"><span>Available beds</span><b>' + room.available + '</b></div>'
+            + '<button class="action" data-room-delete="' + safe(room.roomNumber) + '">Remove room</button></article>';
     }).join("") || '<article class="panel">No rooms added yet.</article>';
 }
 
@@ -202,7 +203,11 @@ byId("form").onsubmit = async function (event) {
 document.addEventListener("click", async function (event) {
     const button = event.target;
     try {
-        if (button.dataset.edit) {
+        if (button.dataset.roomDelete && confirm("Remove room " + button.dataset.roomDelete + "? Only empty rooms can be removed.")) {
+            await api("/rooms/" + encodeURIComponent(button.dataset.roomDelete), "DELETE");
+            message("Room removed");
+            await refresh();
+        } else if (button.dataset.edit) {
             const student = students.find(function (item) { return item.usn === button.dataset.edit; });
             editingUsn = student.usn;
             openForm("Update student", [
