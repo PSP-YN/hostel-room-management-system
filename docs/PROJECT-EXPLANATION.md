@@ -1,37 +1,43 @@
 # Project Explanation
 
-## What the program does
-The Hostel Room Management System is a menu-driven Java console program. It stores student and room records in two ArrayLists while the program is running. It can register students, register rooms, allocate a free room and display records.
+## What the project does
+Hostel Room Management System is a small Java application with a browser dashboard. It stores student details, stores room details and assigns available beds to students. The HostelHub dashboard layout is kept as the user interface.
 
-## The three classes
-- Student.java represents one student. It stores USN, name, course and room number.
-- Room.java represents one hostel room. It stores room number, capacity and occupied beds.
-- HostelManagement.java contains the main menu and coordinates all operations.
+## How the application works
+1. The browser loads `web/index.html` and `web/css/style.css` from the Java server.
+2. Buttons and forms run simple JavaScript functions in `web/js/app.js`.
+3. JavaScript sends form values to `HostelServer.java`.
+4. The Java server updates the `ArrayList` objects and sends the latest records back as JSON.
+5. The dashboard displays the updated student and room information.
+
+## The Java classes
+- `Student`: stores USN, name, course, phone, room number and fee status. Private fields are accessed through public methods.
+- `Room`: stores room number, room type, capacity and occupied beds. It checks availability before increasing occupancy.
+- `HostelServer`: starts the local web server, receives browser requests, finds students and rooms, and performs registration, editing, deletion and allocation.
+- `HostelManagement`: keeps a small console-based version of the core OOP allocation logic for basic Java practice.
+
+## Room allocation logic
+1. Find the student using the USN.
+2. Check that the student does not already have a room.
+3. Find the selected room.
+4. Check that the room has at least one available bed.
+5. Increase the room's occupied count and store the room number in the student record.
+
+If any check fails, the server returns an error message and does not allocate the room.
 
 ## Concepts used
-Classes, objects, constructors, encapsulation, private data members, public getters and setters, methods, ArrayList, Scanner, for-each, do-while, switch and if-else.
-
-## Allocation logic
-1. Read the student USN and room number.
-2. Find the student and room.
-3. Reject the operation if either record is missing.
-4. Reject the operation if the student already has a room.
-5. Reject the operation if the room is full.
-6. Otherwise, increase room occupancy and update the student's room number.
-
-## Demonstration data
-Student: Preethan H K
-USN: 25VVCECSE0048
-Course: CSE
-Room: A101
-Capacity: 2
-
-After allocation, the student record should show A101 and the room should show one occupied bed and one available bed.
+Classes, objects, constructors, encapsulation, private fields, getters, setters, ArrayList, methods, loops, if-else statements, HTTP request handling, HTML forms and JavaScript fetch requests.
 
 ## Limitations
-Records are stored only in memory. They disappear when the program exits. There is no database, login, web server, GUI or multithreading.
+- Data is kept in memory and is lost when the server stops.
+- The application runs locally on the same computer.
+- It is an academic mini-project, not a production hostel platform.
+- Fee status is a simple Paid/Pending field; it does not process payments.
 
-## Study documents
-- LINE-BY-LINE-EXPLANATION.md explains each line of the Java source.
-- VIVA-QUESTIONS.md contains questions and answers from basic to advanced.
-- SHORT-NOTES.md contains quick revision points.
+## Demonstration data
+Student: Preethan H K  
+USN: 25VVCECSE0048  
+Course: CSE  
+Room: A101  
+Room type: 2 Sharing  
+Capacity: 2

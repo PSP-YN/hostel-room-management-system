@@ -1,59 +1,69 @@
 # Hostel Room Management System
 
-A simple menu-driven Java console mini-project for the III-semester Object Oriented Programming with Java course.
+A simple browser-based hostel management mini-project for the III-semester Object Oriented Programming with Java course. The original HostelHub dashboard design is retained. Java handles the records and room-allocation rules; HTML, CSS and a small amount of JavaScript display the interface.
 
 ## Features
-- Register a student using USN, name and course.
-- Register a room and set its capacity.
-- Allocate an available room to a student.
-- Display student records and room occupancy.
-- Reject duplicate USNs, duplicate room numbers, repeated allocations and full rooms.
+- Dashboard showing students, rooms, occupied beds and available beds.
+- Register, edit, search and delete student records.
+- Add rooms with a room type and bed capacity.
+- Allocate a room, vacate a room and prevent over-allocation.
+- Display room occupancy and student fee status.
 
-## Java concepts
-Classes, objects, constructors, encapsulation, private fields, public methods, ArrayList, Scanner, methods, for-each, do-while, switch and if-else.
+## Technologies and Java concepts
+- Java classes, objects, constructors and encapsulation.
+- ArrayList to store student and room objects.
+- Methods, loops and if-else conditions for searching and allocation.
+- Java's built-in `HttpServer` to connect the browser to Java.
+- HTML for page structure, CSS for the existing dashboard design and JavaScript for button actions.
 
 ## Requirements
-- JDK 8 or later.
-- Eclipse IDE (optional).
-- No external libraries, database, web server or internet connection.
+- JDK 11 or later.
+- A modern web browser.
+- No external libraries, database or internet connection.
 
-## Run locally in Fedora/Linux terminal
+## Run on Fedora / Linux
 1. Open Terminal.
-2. Move to the project folder:
+2. Go to the project folder:
    `cd /home/psp/projects/Hostel-Room-Management-System`
-3. Compile:
-   `mkdir -p bin`
-   `javac -d bin src/Student.java src/Room.java src/HostelManagement.java`
-4. Run:
-   `java -cp bin HostelManagement`
+3. Start the project:
+   `./run.sh`
+4. Open this address in your browser:
+   `http://localhost:8080`
+5. Keep the Terminal open while using the application. Press `Ctrl+C` to stop it.
 
-You can also run `./run.sh` from the project folder.
+To compile manually:
+`javac -d bin src/Student.java src/Room.java src/HostelManagement.java src/HostelServer.java`
+
+To run after compiling:
+`java -cp bin HostelServer`
 
 ## Run in Eclipse
-1. Open Eclipse.
-2. Select File → Import → General → Existing Projects into Workspace.
-3. Select the Hostel-Room-Management-System folder and finish importing.
-4. Open src/HostelManagement.java.
-5. Right-click inside the file and choose Run As → Java Application.
-6. Enter menu choices in the Eclipse Console.
-
-If Eclipse does not detect Java, open Window → Preferences → Java → Installed JREs, add your installed JDK and select it for the project.
+1. Open Eclipse and import this folder using File → Import → Existing Projects into Workspace.
+2. Expand `src` and open `HostelServer.java`.
+3. Right-click the file and choose Run As → Java Application.
+4. Keep the Eclipse Console running and open `http://localhost:8080` in a browser.
+5. Stop the server from the Eclipse Console when finished.
 
 ## Project files
-- src/Student.java — student details and methods.
-- src/Room.java — room capacity and occupancy.
-- src/HostelManagement.java — menu, input, searching and allocation.
-- docs/LINE-BY-LINE-EXPLANATION.md — explanation of every source line.
-- docs/VIVA-QUESTIONS.md — viva questions from basic to advanced.
-- docs/SHORT-NOTES.md — quick revision.
-- output/ — final report, presentation and short-notes PDF.
+- `src/Student.java` — stores student details.
+- `src/Room.java` — stores room capacity and occupancy.
+- `src/HostelServer.java` — starts the local server and handles browser requests.
+- `src/HostelManagement.java` — simple console version of the same core allocation idea.
+- `web/index.html` — HostelHub dashboard structure.
+- `web/css/style.css` — dashboard styling.
+- `web/js/app.js` — form actions, navigation and display updates.
+- `docs/LINE-BY-LINE-EXPLANATION.md` — Java source explanation.
+- `docs/WEB-UI-AND-SERVER-EXPLANATION.md` — explains the browser interface and Java server.
+- `docs/VIVA-QUESTIONS.md` — viva questions and answers.
+- `output/` — report, presentation and revision notes.
 
 ## Important limitation
-Records are stored in ArrayLists in memory and are cleared when the program exits. This is intentional to keep the project focused on introductory Java OOP.
+Student and room records are stored in ArrayLists in memory. They are cleared when the Java server stops. This keeps the project focused on basic Java OOP and avoids database setup.
 
 ## Demonstration data
-Student: Preethan H K
-USN: 25VVCECSE0048
-Course: CSE
-Room: A101
-Capacity: 2
+- Student: Preethan H K
+- USN: 25VVCECSE0048
+- Course: CSE
+- Room: A101
+- Room type: 2 Sharing
+- Capacity: 2

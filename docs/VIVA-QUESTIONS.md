@@ -75,8 +75,8 @@ Questions are grouped by topic. Distinguish between concepts implemented in this
 ## 5. Project Design and Logic
 
 59. **What is Student.java responsible for?** It models a student with USN, name, course and room number, plus related methods.
-60. **What is Room.java responsible for?** It models a room, its capacity and its occupied-bed count.
-61. **What is HostelManagement.java responsible for?** It contains the main menu and coordinates input, searching, registration, allocation and display.
+60. **What is Room.java responsible for?** It models a room number, room type, capacity and occupied-bed count.
+61. **What is HostelManagement.java responsible for?** It contains the simple console version of the core registration and allocation logic.
 62. **Why separate Student and Room classes?** Each class represents one entity and groups its data and behaviour.
 63. **Why is USN a String?** USN is an identifier, not a quantity used in arithmetic; it may contain letters.
 64. **Why is room number a String?** Room identifiers may contain letters, such as A101.
@@ -90,7 +90,7 @@ Questions are grouped by topic. Distinguish between concepts implemented in this
 72. **Why is findRoom() separate?** It centralizes room searching and avoids duplicated search logic.
 73. **Why reject duplicate USNs?** USN identifies a student; duplicates make lookup ambiguous.
 74. **Why reject duplicate room numbers?** A room number should identify exactly one room object.
-75. **How does the system stop a student receiving two rooms?** It checks that the room number is still Not Allocated before assigning another.
+75. **How does the system stop a student receiving two rooms?** It checks that the student room number is empty before assigning another.
 76. **How does the system stop over-allocation?** It checks room availability before calling allocateRoom, which checks availability again.
 77. **What if a student is not found?** The program displays an error and does not change room data.
 78. **What if a room is not found?** The program displays an error and does not change the student.
@@ -126,7 +126,7 @@ Questions are grouped by topic. Distinguish between concepts implemented in this
 102. **What is exception handling?** Handling abnormal conditions using try, catch and finally or propagating exceptions.
 103. **Does this project define custom exceptions?** No. It uses simple input validation and does not define custom exception classes.
 104. **What is multithreading?** Running multiple threads of execution concurrently within one process.
-105. **Are threads used here?** No. The console program performs one operation at a time.
+105. **Does the project create its own threads?** No. It does not manually create Thread objects; the built-in HTTP server handles browser requests.
 106. **What could go wrong if two threads allocate the last bed at once?** Both might see a free bed before either increments occupancy. Synchronization would be needed.
 107. **What is data persistence?** Keeping records after the application stops, usually in files or a database.
 108. **How could persistence be added later?** Use file storage or a database through JDBC; these are outside the current version.
@@ -136,4 +136,27 @@ Questions are grouped by topic. Distinguish between concepts implemented in this
 112. **What is coupling?** The degree of dependency between software modules.
 113. **What is an invariant?** A condition that must remain true, such as occupied never exceeding capacity.
 114. **Name a key invariant here.** A student has at most one room and room occupancy does not exceed capacity.
-115. **What improvements fit the current scope?** Add more input checks, clearer output formatting and more test cases without adding a database or web server.
+115. **What improvements fit the current scope?** Add stronger input checks, file or database persistence and login security as future work.
+
+
+## 8. Browser UI and Java Server
+
+116. **What is HostelServer.java?** It starts the local Java HTTP server and connects the browser dashboard to Java objects.
+117. **Why is a server needed for the HTML UI?** The browser needs a way to send form data to Java and receive updated records.
+118. **What is localhost?** It means the application is running on the same computer as the browser.
+119. **What is port 8080?** It is the port number used by this project for local browser communication.
+120. **What is HTTP?** Hypertext Transfer Protocol, used for communication between the browser and the Java server.
+121. **What is a GET request?** A request to retrieve data, such as student or room records.
+122. **What is a POST request?** A request that sends new data or asks the server to perform an action.
+123. **What is a PUT request?** A request used to update an existing student record.
+124. **What is a DELETE request?** A request used to delete a student record.
+125. **What is JSON?** JavaScript Object Notation, a text format for exchanging structured data.
+126. **What does fetch() do?** It lets JavaScript send a request to the Java server and receive its response.
+127. **What is the role of HTML?** It defines the structure and elements of the dashboard.
+128. **What is the role of CSS?** It controls the appearance, layout, colours and spacing of the dashboard.
+129. **What is the role of JavaScript?** It handles browser actions, sends requests and updates the displayed records.
+130. **Does this project use a database?** No. It stores Student and Room objects in ArrayLists while the server is running.
+131. **What happens when the server stops?** The in-memory records are lost.
+132. **Does fee status process real payments?** No. It is only a Paid/Pending value for demonstration.
+133. **How do you start the project?** Run `./run.sh` and open `http://localhost:8080` in a browser.
+134. **Why is the server code separate from Student and Room?** Student and Room represent data; HostelServer handles browser requests and coordinates operations.
